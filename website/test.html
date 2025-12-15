@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>4x4 Grid of Vertical Flipping Images</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 150px);
+        }
+
+        .flip-container {
+            width: 150px;
+            height: 150px;
+            perspective: 1000px;
+        }
+
+        .flipper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+
+        .flip-container.flipped .flipper {
+            transform: rotateX(180deg);
+        }
+
+        .front,
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .front img,
+        .back img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .back {
+            transform: rotateX(180deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="grid" id="gridContainer">
+        <!-- JavaScript will populate 4x4 = 16 flipping image cards here -->
+    </div>
+
+    <script>
+        const grid = document.getElementById('gridContainer');
+
+        // You can customize these URLs or use an array of image pairs
+        const frontImage = "./assets/image-gallery/image-57-861262198.png";
+        const backImage = "./assets/image-gallery/North-Texas-Mansion-Roof-4016119722.jpeg";
+
+        for (let i = 0; i < 16; i++) {
+            const flipContainer = document.createElement('div');
+            flipContainer.className = 'flip-container';
+
+            const flipper = document.createElement('div');
+            flipper.className = 'flipper';
+
+            const front = document.createElement('div');
+            front.className = 'front';
+            front.innerHTML = `<img src="assets/image-gallery/english-bulldog-aesthetic-64s1ksoehmsngk2e-3434629925.jpg" alt="Front ${i + 1}">`;
+
+            const back = document.createElement('div');
+            back.className = 'back';
+            back.innerHTML = `<img src="assets/image-gallery/image-57-861262198.png" alt="Back ${i + 1}">`;
+
+            flipper.appendChild(front);
+            flipper.appendChild(back);
+            flipContainer.appendChild(flipper);
+            grid.appendChild(flipContainer);
+
+            // Flip each one at a slightly different interval for a natural feel
+            setInterval(() => {
+                flipContainer.classList.toggle('flipped');
+            }, 2000 + Math.random() * 5000);
+        }
+    </script>
+
+</body>
+
+</html>
