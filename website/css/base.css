@@ -1,10 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&display=swap');
 
 :root {
-    --link-color: #113338;
+    --link-color: #1c525a;
     --link-hover-color: #113338;
     --button-hover-color: #113338;
     --nav-link-hover-bg: #e4e4e4;
+    --section-light: #ebebeb;
+    --base-font-color: #222;
 }
 
 * {
@@ -17,6 +19,7 @@ body,
 html {
     font-family: "Zalando Sans", sans-serif;
     scroll-behavior: smooth;
+    color: #222;
 }
 
 .container {
@@ -29,15 +32,11 @@ html {
 /* Header/nav */
 header {
     background: white;
-    color: #222;
-    padding: 1rem 0;
+    padding: 1.5rem 16rem 1.5rem 16rem;
     position: sticky;
     top: 0;
     z-index: 3;
     box-shadow: 0px 5px 20px 5px rgba(0, 0, 0, 0.1);
-}
-
-.header-flex {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -51,9 +50,13 @@ header {
 }
 
 .logo img {
-    height: 80px;
+    height: 100px;
     width: auto;
     display: block;
+}
+
+.logo text {
+    font-size: 2.5rem;
 }
 
 nav ul {
@@ -109,7 +112,7 @@ nav a:hover {
 }
 
 .section.light {
-    background: #ebebeb;
+    background: var(--section-light);
 }
 
 /* Footer */
@@ -121,25 +124,31 @@ footer {
     margin-top: 2rem;
 }
 
-/* Responsive */
+/* Mobile */
 @media (max-width: 768px) {
-    .header-flex {
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 1rem;
+
+    header {
+        padding: 1rem;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
     }
 
-    .header-flex .logo img {
-        height: 40px;
+    .logo {
+        justify-content: center;
     }
 
-    .header-flex text {
-        font-size: 12px;
+    .logo img {
+        height: 70px;
+    }
+
+    .logo text {
+        display: none;
     }
 
     nav {
         width: 100%;
-        margin: auto;
+        margin-top: 0.5rem;
     }
 
     nav ul {
@@ -148,22 +157,16 @@ footer {
         width: 100%;
     }
 
+    nav li:first-child {
+        order: 2;
+    }
+
     nav a {
-        padding: 12px 0;
         font-size: 1rem;
-        width: 100%;
+        padding: 6px 0;
     }
 
     nav #section-btn {
         display: none;
-    }
-
-    .btn {
-        font-size: 1rem;
-        padding: 0.6rem 1.2rem;
-    }
-
-    footer {
-        font-size: 0.9rem;
     }
 }
